@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Recruitment AI Platform</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
+  <style>
+    /* Design tokens (simplified Nexus system) */
+    :root {
+      --text-xs:   0.75rem;
+      --text-sm:   0.875rem;
+      --text-base: 1rem;
+      --text-lg:   1.125rem;
+      --text-xl:   1.5rem;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-full: 9999px;
+      --color-bg: #f7f6f2;
+      --color-surface: #fbfbf9;
+      --color-surface-2: #f3f0ec;
+      --color-border: #d4d1ca;
+      --color-text: #26241f;
+      --color-text-muted: #74726c;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-soft: #cedcd8;
+      --color-success: #437a22;
+      --color-error: #a12c7b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+      --content-width: 1200px;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #22211f;
+      --color-border: #393836;
+      --color-text: #cdccca;
+      --color-text-muted: #80807d;
+      --color-primary: #4f98a3;
+      --color-primary-hover: #227f8b;
+      --color-primary-soft: #273637;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: 'Satoshi', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--text-base);
+      line-height: 1.5;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; border: none; cursor: pointer; background: none; }
+    table { width: 100%; border-collapse: collapse; }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+
+    header.app-header {
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 30% 20%, #4fd1c5, #01696f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: var(--text-sm);
+      box-shadow: var(--shadow-md);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-text span:first-child {
+      font-weight: 600;
+    }
+    .brand-text span:last-child {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    nav.primary-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      flex-wrap: wrap;
+    }
+    .nav-button {
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-button:hover {
+      background: var(--color-surface-2);
+      color: var(--color-text);
+    }
+    .nav-button[data-active="true"] {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #f97316, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+    }
+    .icon-button:hover {
+      background: var(--color-surface-2);
+      color: var(--color-text);
+    }
+
+    main.app-main {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-4) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .page-header h1 {
+      font-size: var(--text-xl);
+      font-weight: 600;
+    }
+    .page-header p {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      max-width: 40rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      color: var(--color-primary);
+      background: var(--color-primary-soft);
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-full);
+      padding: 0.45rem 0.9rem;
+      font-size: var(--text-sm);
+      background: var(--color-primary);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-ghost {
+      border-radius: var(--radius-full);
+      padding: 0.4rem 0.8rem;
+      font-size: var(--text-sm);
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+    }
+    .btn-ghost:hover {
+      background: var(--color-surface-2);
+      color: var(--color-text);
+    }
+
+    .grid {
+      display: grid;
+      gap: var(--space-3);
+    }
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-3);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-2);
+      gap: var(--space-2);
+    }
+    .card-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .card-subtitle {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .metric-value {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .metric-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+    .metric-trend {
+      font-size: var(--text-xs);
+      margin-top: 0.25rem;
+    }
+    .metric-trend.positive { color: var(--color-success); }
+    .metric-trend.negative { color: var(--color-error); }
+
+    .recent-activity {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: var(--text-sm);
+    }
+    .recent-activity li span {
+      display: block;
+    }
+    .recent-meta {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .table-wrapper {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+      overflow: auto;
+    }
+    table.data-table {
+      font-size: var(--text-sm);
+    }
+    table.data-table thead {
+      background: var(--color-surface-2);
+    }
+    table.data-table th,
+    table.data-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.data-table tbody tr:hover {
+      background: var(--color-surface-2);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+    }
+    .status-new {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .status-screened {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-interviewed {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .layout-split {
+      display: grid;
+      gap: var(--space-3);
+    }
+    @media (min-width: 900px) {
+      .layout-split {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      }
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.75rem;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .pill {
+      border-radius: var(--radius-full);
+      padding: 0.1rem 0.5rem;
+      background: var(--color-surface-2);
+      font-size: var(--text-xs);
+    }
+
+    .skill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+    }
+    .skill-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--color-surface-2);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+    }
+
+    .ai-analysis {
+      padding: var(--space-2);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-2);
+      font-size: var(--text-sm);
+    }
+    .ai-analysis h4 {
+      font-size: var(--text-sm);
+      margin-bottom: 0.35rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      background: var(--color-surface-2);
+      color: var(--color-text-muted);
+    }
+
+    .voice-console {
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--color-border);
+      padding: var(--space-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: var(--text-xs);
+      max-height: 200px;
+      overflow-y: auto;
+      background: var(--color-surface);
+    }
+
+    .analytics-kpis {
+      display: grid;
+      gap: var(--space-3);
+    }
+    @media (min-width: 768px) {
+      .analytics-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .muted {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RA</div>
+        <div class="brand-text">
+          <span>Recruitment AI</span>
+          <span>Enterprise Talent Platform</span>
+        </div>
+      </div>
+      <nav class="primary-nav" aria-label="Primary">
+        <button class="nav-button" data-view-target="dashboard" data-active="true">Dashboard</button>
+        <button class="nav-button" data-view-target="candidates">Candidates</button>
+        <button class="nav-button" data-view-target="jobs">Jobs</button>
+        <button class="nav-button" data-view-target="interviews">Interviews</button>
+        <button class="nav-button" data-view-target="analytics">Analytics</button>
+        <button class="nav-button" data-view-target="admin">Admin</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          ☀
+        </button>
+        <div class="avatar" title="Logged in as Hiring Manager">HK</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Dashboard View -->
+    <section id="view-dashboard" data-view="dashboard" aria-label="Dashboard overview">
+      <div class="page-header">
+        <div>
+          <h1>Recruitment AI Dashboard</h1>
+          <p>Live view of your talent pipeline, AI screening activity, and hiring performance across all open roles.</p>
+        </div>
+        <div>
+          <span class="chip">AI voice screening live · <strong>3</strong> in-progress</span>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-top: var(--space-3);">
+        <article class="card" aria-label="Total candidates metric">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Total Candidates</div>
+              <div class="card-subtitle">All active pipelines</div>
+            </div>
+          </div>
+          <div class="metric-value">1,247</div>
+          <div class="metric-label">+89 this month</div>
+          <div class="metric-trend positive">▲ 18% vs last month</div>
+        </article>
+
+        <article class="card" aria-label="Active jobs metric">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Active Jobs</div>
+              <div class="card-subtitle">Open requisitions</div>
+            </div>
+          </div>
+          <div class="metric-value">23</div>
+          <div class="metric-label">Across 4 departments</div>
+          <div class="metric-trend">Median time-to-fill: 32 days</div>
+        </article>
+
+        <article class="card" aria-label="Interviews scheduled metric">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Interviews Scheduled</div>
+              <div class="card-subtitle">Next 7 days</div>
+            </div>
+          </div>
+          <div class="metric-value">45</div>
+          <div class="metric-label">21 AI voice · 24 panel</div>
+          <div class="metric-trend positive">▲ 12% week-on-week</div>
+        </article>
+
+        <article class="card" aria-label="Hires this month metric">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Hired This Month</div>
+              <div class="card-subtitle">Offer accepted</div>
+            </div>
+          </div>
+          <div class="metric-value">89</div>
+          <div class="metric-label">Offer acceptance: 92%</div>
+          <div class="metric-trend positive">▲ 24% vs target</div>
+        </article>
+      </div>
+
+      <div class="layout-split" style="margin-top: var(--space-3);">
+        <section class="card" aria-label="Candidate pipeline funnel">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Candidate Pipeline</div>
+              <div class="card-subtitle">Applications → Screened → Interviewed → Hired</div>
+            </div>
+          </div>
+          <canvas id="funnelChart" height="200" aria-label="Hiring funnel chart" role="img"></canvas>
+        </section>
+
+        <section class="card" aria-label="Recent activity">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Activity</div>
+              <div class="card-subtitle">Latest applications and interview outcomes</div>
+            </div>
+          </div>
+          <ul class="recent-activity">
+            <li>
+              <span><strong>Sarah Chen</strong> completed AI voice screening for <strong>UI/UX Designer</strong>.</span>
+              <span class="recent-meta">Match score 92% · Recommended for portfolio review</span>
+            </li>
+            <li>
+              <span><strong>John Smith</strong> shortlisted for <strong>Senior Python Developer</strong>.</span>
+              <span class="recent-meta">AI summary: experienced full-stack profile, schedule technical round</span>
+            </li>
+            <li>
+              <span><strong>Data Scientist</strong> role reached <strong>67</strong> applications.</span>
+              <span class="recent-meta">Top 10 candidates re-ranked after JDs were updated</span>
+            </li>
+          </ul>
+
+          <div class="quick-actions" aria-label="Quick actions">
+            <button class="btn-primary" type="button" data-view-jump="candidates">
+              + Add candidate
+            </button>
+            <button class="btn-ghost" type="button" data-view-jump="jobs">Create job</button>
+            <button class="btn-ghost" type="button" data-view-jump="interviews">Schedule interview</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Candidates View -->
+    <section id="view-candidates" data-view="candidates" hidden aria-label="Candidate management">
+      <div class="page-header">
+        <div>
+          <h1>Candidates</h1>
+          <p>Browse, filter, and deep-dive into AI-enriched candidate profiles across all your open roles.</p>
+        </div>
+        <div>
+          <button class="btn-primary" type="button">+ Add candidate</button>
+        </div>
+      </div>
+
+      <div class="layout-split" style="margin-top: var(--space-3);">
+        <section aria-label="Candidate list" class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Role</th>
+                <th>Experience</th>
+                <th>Location</th>
+                <th>Match</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>John Smith</td>
+                <td>Senior Python Developer</td>
+                <td>5 years</td>
+                <td>San Francisco, CA</td>
+                <td>85%</td>
+                <td><span class="status-pill status-screened">Screened</span></td>
+                <td>
+                  <button class="btn-ghost" type="button">View</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Sarah Chen</td>
+                <td>UI/UX Designer</td>
+                <td>3 years</td>
+                <td>Remote</td>
+                <td>92%</td>
+                <td><span class="status-pill status-interviewed">Interviewed</span></td>
+                <td>
+                  <button class="btn-ghost" type="button">View</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Mike Johnson</td>
+                <td>Data Scientist</td>
+                <td>7 years</td>
+                <td>New York, NY</td>
+                <td>78%</td>
+                <td><span class="status-pill status-new">New</span></td>
+                <td>
+                  <button class="btn-ghost" type="button">View</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <aside class="card" aria-label="Highlighted candidate profile">
+          <div class="profile-header">
+            <div class="profile-avatar" aria-hidden="true">JS</div>
+            <div>
+              <div style="font-weight: 600;">John Smith</div>
+              <div class="profile-meta">
+                <span>Senior Python Developer</span>
+                <span>5 years experience</span>
+                <span>San Francisco, CA</span>
+                <span>Match score: <strong>85%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom: var(--space-3);">
+            <div>
+              <div class="card-subtitle" style="margin-bottom: 0.25rem;">Key skills</div>
+              <div class="skill-bar">
+                <span>Python</span>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar">
+                <span>Django</span>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar">
+                <span>React</span>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+                <span>75%</span>
+              </div>
+              <div class="skill-bar">
+                <span>PostgreSQL</span>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+                <span>80%</span>
+              </div>
+            </div>
+            <div>
+              <div class="card-subtitle" style="margin-bottom: 0.25rem;">Profile snapshot</div>
+              <p class="muted">Experienced full-stack developer with strong technical foundation and leadership potential.</p>
+              <div style="margin-top: var(--space-2); display: flex; flex-direction: column; gap: 0.25rem;">
+                <span class="badge">Strength · Strong technical depth</span>
+                <span class="badge">Strength · Clear communication</span>
+                <span class="badge">Growth · Limited cloud scale exposure</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-analysis">
+            <h4>AI fit analysis</h4>
+            <p>High match against Senior Python Developer role, with strong alignment on Python, Django, and database skills. Recommend scheduling technical deep-dive and culture-fit round.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Jobs View -->
+    <section id="view-jobs" data-view="jobs" hidden aria-label="Job management">
+      <div class="page-header">
+        <div>
+          <h1>Jobs</h1>
+          <p>Manage open requisitions, compensation ranges, and AI-prioritized application queues.</p>
+        </div>
+        <div>
+          <button class="btn-primary" type="button">+ Create job</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-3);">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active job postings</div>
+            <div class="card-subtitle">Powered by semantic search and AI ranking</div>
+          </div>
+        </div>
+        <div class="table-wrapper" style="margin-top: 0.75rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Salary</th>
+                <th>Applications</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Senior Python Developer</td>
+                <td>Remote</td>
+                <td>$120k - $150k</td>
+                <td>45</td>
+                <td><span class="status-pill status-screened">Active</span></td>
+                <td><button class="btn-ghost" type="button">Open</button></td>
+              </tr>
+              <tr>
+                <td>UI/UX Designer</td>
+                <td>San Francisco, CA</td>
+                <td>$80k - $100k</td>
+                <td>23</td>
+                <td><span class="status-pill status-screened">Active</span></td>
+                <td><button class="btn-ghost" type="button">Open</button></td>
+              </tr>
+              <tr>
+                <td>Data Scientist</td>
+                <td>New York, NY</td>
+                <td>$100k - $130k</td>
+                <td>67</td>
+                <td><span class="status-pill status-screened">High volume</span></td>
+                <td><button class="btn-ghost" type="button">Open</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-3);">
+        <div class="card-header">
+          <div>
+            <div class="card-title">AI-assisted job creation</div>
+            <div class="card-subtitle">Structure requirements, skills, and interview process in one place.</div>
+          </div>
+        </div>
+        <form style="display: grid; gap: var(--space-2); margin-top: 0.75rem;" aria-label="Job creation form (demo)">
+          <div class="grid grid-2">
+            <label>
+              <span class="card-subtitle">Job title</span>
+              <input type="text" placeholder="Senior Python Developer" style="width: 100%; padding: 0.45rem 0.6rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface);" />
+            </label>
+            <label>
+              <span class="card-subtitle">Location</span>
+              <input type="text" placeholder="Remote" style="width: 100%; padding: 0.45rem 0.6rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface);" />
+            </label>
+          </div>
+          <label>
+            <span class="card-subtitle">Required skills</span>
+            <input type="text" placeholder="Python, Django, PostgreSQL, AWS" style="width: 100%; padding: 0.45rem 0.6rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface);" />
+          </label>
+          <label>
+            <span class="card-subtitle">Screening focus</span>
+            <textarea rows="2" placeholder="Ask about experience with scalable microservices, database design, and debugging complex production issues." style="width: 100%; padding: 0.45rem 0.6rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface);"></textarea>
+          </label>
+          <div style="display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2);">
+            <button class="btn-ghost" type="button">Save draft</button>
+            <button class="btn-primary" type="button">Publish (demo)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Interviews View -->
+    <section id="view-interviews" data-view="interviews" hidden aria-label="Interview management">
+      <div class="page-header">
+        <div>
+          <h1>Interviews</h1>
+          <p>Coordinate AI voice screenings, technical rounds, and HR conversations across your hiring funnel.</p>
+        </div>
+      </div>
+
+      <div class="layout-split" style="margin-top: var(--space-3);">
+        <section class="card" aria-label="Upcoming interviews">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Upcoming interviews</div>
+              <div class="card-subtitle">Calendar-integrated schedule</div>
+            </div>
+          </div>
+          <div class="table-wrapper" style="margin-top: 0.75rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Role</th>
+                  <th>Date & time</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sarah Chen</td>
+                  <td>UI/UX Designer</td>
+                  <td>Oct 15, 2:00 PM</td>
+                  <td>AI voice screening</td>
+                  <td><span class="status-pill status-screened">Scheduled</span></td>
+                </tr>
+                <tr>
+                  <td>Mike Johnson</td>
+                  <td>Data Scientist</td>
+                  <td>Oct 16, 10:00 AM</td>
+                  <td>Technical interview</td>
+                  <td><span class="status-pill status-new">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Voice interview interface (demo)">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Voice interview interface</div>
+              <div class="card-subtitle">Real-time AI conversation (simulated)</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2);">
+            <div>
+              <div class="card-subtitle">Live controls</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem;">
+                <button class="btn-primary" type="button" id="start-demo-btn">Start demo</button>
+                <button class="btn-ghost" type="button">Mute</button>
+                <button class="btn-ghost" type="button">End</button>
+              </div>
+            </div>
+            <div>
+              <span class="badge"><span>Questions</span><strong> 3 / 8</strong></span>
+            </div>
+          </div>
+          <div class="voice-console" id="voice-console" aria-live="polite">
+            <!-- Demo transcript lines will stream here -->
+          </div>
+          <p class="muted" style="margin-top: 0.5rem;">This is a front-end simulation. In production, this console would stream Deepgram STT, AI questions, and sentiment scores in real time.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Analytics View -->
+    <section id="view-analytics" data-view="analytics" hidden aria-label="Analytics dashboard">
+      <div class="page-header">
+        <div>
+          <h1>Analytics</h1>
+          <p>Monitor hiring funnel efficiency, channel performance, and AI-driven screening outcomes.</p>
+        </div>
+      </div>
+
+      <div class="analytics-kpis" style="margin-top: var(--space-3);">
+        <article class="card">
+          <div class="card-title">Avg time-to-hire</div>
+          <div class="metric-value">28 days</div>
+          <div class="metric-trend positive">▼ 6 days vs last quarter</div>
+        </article>
+        <article class="card">
+          <div class="card-title">Match accuracy</div>
+          <div class="metric-value">78%</div>
+          <div class="metric-trend positive">▲ 9 pts after model tuning</div>
+        </article>
+        <article class="card">
+          <div class="card-title">Interview-to-hire</div>
+          <div class="metric-value">32%</div>
+          <div class="metric-trend positive">▲ 5 pts with AI screening</div>
+        </article>
+        <article class="card">
+          <div class="card-title">Cost per candidate</div>
+          <div class="metric-value">$4.80</div>
+          <div class="metric-trend">Within target range</div>
+        </article>
+      </div>
+
+      <div class="layout-split" style="margin-top: var(--space-3);">
+        <section class="card" aria-label="Source effectiveness chart">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Source effectiveness</div>
+              <div class="card-subtitle">Applications vs hires by channel</div>
+            </div>
+          </div>
+          <canvas id="sourceChart" height="200"></canvas>
+        </section>
+        <section class="card" aria-label="Time-to-hire trend chart">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Time-to-hire by role</div>
+              <div class="card-subtitle">Median days from application to offer</div>
+            </div>
+          </div>
+          <canvas id="timeChart" height="200"></canvas>
+        </section>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="view-admin" data-view="admin" hidden aria-label="Admin and user management">
+      <div class="page-header">
+        <div>
+          <h1>Admin</h1>
+          <p>Configure organizations, roles, and access controls for your recruitment team.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-3);">
+        <div class="card-header">
+          <div>
+            <div class="card-title">User management</div>
+            <div class="card-subtitle">Role-based access across modules</div>
+          </div>
+        </div>
+        <div class="table-wrapper" style="margin-top: 0.75rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Modules</th>
+                <th>Last active</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Priya Sharma</td>
+                <td>Admin</td>
+                <td>All</td>
+                <td>2 min ago</td>
+              </tr>
+              <tr>
+                <td>Rahul Mehta</td>
+                <td>Hiring Manager</td>
+                <td>Dashboard, Jobs, Candidates, Interviews</td>
+                <td>Today, 09:12</td>
+              </tr>
+              <tr>
+                <td>Anita Rao</td>
+                <td>Recruiter</td>
+                <td>Candidates, Jobs, Interviews</td>
+                <td>Yesterday</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top: 0.75rem;">In the full system, this view would be backed by Firebase Auth / RBAC and audit logging.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  if (themeToggle) {
+    let current = 'light';
+    const apply = () => {
+      root.setAttribute('data-theme', current);
+      themeToggle.textContent = current === 'dark' ? '☾' : '☀';
+      themeToggle.setAttribute('aria-label', 'Switch to ' + (current === 'dark' ? 'light' : 'dark') + ' mode');
+    };
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      current = 'dark';
+    }
+    apply();
+    themeToggle.addEventListener('click', () => {
+      current = current === 'dark' ? 'light' : 'dark';
+      apply();
+    });
+  }
+})();
+
+(function(){
+  const navButtons = document.querySelectorAll('.nav-button');
+  const views = document.querySelectorAll('[data-view]');
+  function showView(key) {
+    views.forEach(v => {
+      v.hidden = v.getAttribute('data-view') !== key;
+    });
+    navButtons.forEach(btn => {
+      btn.dataset.active = btn.getAttribute('data-view-target') === key ? 'true' : 'false';
+    });
+  }
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => showView(btn.getAttribute('data-view-target')));
+  });
+  document.querySelectorAll('[data-view-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-view-jump');
+      showView(target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+})();
+
+window.addEventListener('DOMContentLoaded', () => {
+  const wc = document.getElementById('voice-console');
+  const startBtn = document.getElementById('start-demo-btn');
+  if (wc && startBtn) {
+    startBtn.addEventListener('click', () => {
+      wc.textContent = '';
+      const lines = [
+        'AI: Hi Sarah, thanks for joining. Can you briefly walk me through your recent design project?',
+        'Candidate: Sure, I recently led the redesign of a SaaS analytics dashboard...',
+        'AI: Great. How did you validate that the new design improved usability?',
+        'Candidate: We ran remote usability tests with 12 users and saw a 25% reduction in task time.',
+        'AI: That sounds strong. I will now ask a follow-up about collaboration with engineers.',
+        'System: Sentiment positive · Engagement high · Match score currently 91%.'
+      ];
+      let i = 0;
+      const appendNext = () => {
+        if (i >= lines.length) return;
+        const p = document.createElement('div');
+        p.textContent = lines[i++];
+        wc.appendChild(p);
+        wc.scrollTop = wc.scrollHeight;
+        setTimeout(appendNext, 900);
+      };
+      appendNext();
+    });
+  }
+
+  if (window.Chart) {
+    const funnelCtx = document.getElementById('funnelChart');
+    if (funnelCtx) {
+      new Chart(funnelCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Applications', 'Screened', 'Interviewed', 'Hired'],
+          datasets: [{
+            label: 'Candidates',
+            data: [1247, 620, 210, 89],
+            backgroundColor: '#01696f'
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    const sourceCtx = document.getElementById('sourceChart');
+    if (sourceCtx) {
+      new Chart(sourceCtx, {
+        type: 'bar',
+        data: {
+          labels: ['LinkedIn', 'Indeed', 'Referrals', 'Naukri'],
+          datasets: [
+            {
+              label: 'Applications',
+              data: [540, 380, 190, 137],
+              backgroundColor: 'rgba(1, 105, 111, 0.7)'
+            },
+            {
+              label: 'Hires',
+              data: [52, 34, 41, 18],
+              backgroundColor: 'rgba(34, 197, 94, 0.7)'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    const timeCtx = document.getElementById('timeChart');
+    if (timeCtx) {
+      new Chart(timeCtx, {
+        type: 'line',
+        data: {
+          labels: ['Python Dev', 'UI/UX', 'Data Scientist', 'HR Manager'],
+          datasets: [{
+            label: 'Median days',
+            data: [32, 24, 40, 21],
+            borderColor: '#01696f',
+            backgroundColor: 'rgba(1, 105, 111, 0.15)',
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+  }
+});
+</script>
+</body>
+</html>
